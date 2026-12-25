@@ -1,1 +1,225 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect | Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Campus<span>Connect</span></div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('lost')">Report Lost</button>
+        <button onclick="showPage('found')">Report Found</button>
+        <button onclick="showPage('search')">Search Items</button>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+
+        <div class="hero">
+            <h1>Lost Something on Campus?</h1>
+            <p>Don't worry! CampusConnect helps you reconnect
+            with your lost belongings.</p>
+
+            <button onclick="showPage('lost')">
+                Report Lost Item
+            </button>
+
+            <button class="secondary" onclick="showPage('found')">
+                Report Found Item
+            </button>
+        </div>
+
+        <h2>How CampusConnect Works</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>01. Report</h3>
+                <p>Submit details about your lost or found item.</p>
+            </div>
+
+            <div class="card">
+                <h3>02. Search</h3>
+                <p>Search reports and find possible matches.</p>
+            </div>
+
+            <div class="card">
+                <h3>03. Reconnect</h3>
+                <p>Contact the reporter and verify ownership.</p>
+            </div>
+        </div>
+
+        <h2>Recent Reports</h2>
+        <div id="recentItems" class="cards"></div>
+
+    </section>
+
+
+    <!-- LOST ITEM PAGE -->
+    <section id="lost" class="page">
+
+        <h2>Report a Lost Item</h2>
+
+        <form id="lostForm">
+
+            <label>Item Name</label>
+            <input name="item" type="text" placeholder="Example: Calculator" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Books & Stationery</option>
+                <option>Personal Belongings</option>
+                <option>ID Cards</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your item" required></textarea>
+
+            <label>Last Seen Location</label>
+            <input name="location" type="text" placeholder="Example: College Library" required>
+
+            <label>Date Lost</label>
+            <input name="date" type="date" required>
+
+            <label>Your Name</label>
+            <input name="person" type="text" placeholder="Enter your name" required>
+
+            <label>Contact Information</label>
+            <input name="contact" type="text" placeholder="Email or phone number" required>
+
+            <button type="submit">Submit Lost Report</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOUND ITEM PAGE -->
+    <section id="found" class="page">
+
+        <h2>Report a Found Item</h2>
+
+        <form id="foundForm">
+
+            <label>Item Name</label>
+            <input name="item" type="text" placeholder="Example: Water Bottle" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Books & Stationery</option>
+                <option>Personal Belongings</option>
+                <option>ID Cards</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the item" required></textarea>
+
+            <label>Found Location</label>
+            <input name="location" type="text" placeholder="Example: College Library" required>
+
+            <label>Date Found</label>
+            <input name="date" type="date" required>
+
+            <label>Your Name</label>
+            <input name="person" type="text" placeholder="Enter your name" required>
+
+            <label>Contact Information</label>
+            <input name="contact" type="text" placeholder="Email or phone number" required>
+
+            <button type="submit">Submit Found Report</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SEARCH PAGE -->
+    <section id="search" class="page">
+
+        <h2>Search Lost & Found Items</h2>
+
+        <input type="text" id="searchInput"
+        placeholder="Search by item name or location...">
+
+        <select id="filterType">
+            <option value="all">All Reports</option>
+            <option value="lost">Lost Items</option>
+            <option value="found">Found Items</option>
+        </select>
+
+        <select id="filterCategory">
+            <option value="all">All Categories</option>
+            <option>Electronics</option>
+            <option>Books & Stationery</option>
+            <option>Personal Belongings</option>
+            <option>ID Cards</option>
+            <option>Other</option>
+        </select>
+
+        <div id="searchResults" class="cards"></div>
+
+    </section>
+
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page">
+
+        <h2>Campus Dashboard</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Reports</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Lost Items</h3>
+                <p id="lostCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Found Items</h3>
+                <p id="foundCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Returned Items</h3>
+                <p id="returnedCount">0</p>
+            </div>
+
+        </div>
+
+        <h2>All Reports</h2>
+        <div id="allItems" class="cards"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CampusConnect | Connecting People, Reuniting Belongings</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
